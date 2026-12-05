@@ -8,9 +8,7 @@ if coreGui:FindFirstChild("ScreenGui") then
     })
     return
 end
-task.spawn(function()
-loadstring(game:HttpGet("https://github.com/OverlordCryx/X_/raw/refs/heads/main/DC/API-UN-AIMBOT"))()
-end)
+
 local function SafeLoad(url)
     local success, result = pcall(function()
         return loadstring(game:HttpGet(url))()
@@ -37,7 +35,72 @@ local Tabs = {
     Settings = Window:AddTab({ Title = "", Icon = "settings" })
 }
 task.spawn(function()
-loadstring(game:HttpGet("https://raw.githubusercontent.com/OverlordCryx/X_/refs/heads/main/SLS/ThemesUI"))()
+game:GetService("CoreGui").ScreenGui:GetChildren()[2]:GetChildren()[6].TextButton:Destroy()
+game:GetService("CoreGui").ScreenGui:GetChildren()[2]:GetChildren()[6].TextButton:Destroy()
+game:GetService("CoreGui").ScreenGui:GetChildren()[2]:GetChildren()[6].TextButton:Destroy()
+
+local CoreGui = game:GetService("CoreGui")
+local screenGui = CoreGui:FindFirstChild("ScreenGui")
+if not screenGui then return end
+
+local frameGradient = screenGui:GetChildren()[2]:FindFirstChild("Frame")
+frameGradient = frameGradient and frameGradient:FindFirstChild("Frame")
+local gradient = frameGradient and frameGradient:FindFirstChild("UIGradient")
+
+local scrollingFrame = screenGui:GetChildren()[2]:FindFirstChild("ScrollingFrame")
+if not scrollingFrame then
+    scrollingFrame = screenGui:GetChildren()[2]:GetChildren()[4] 
+end
+
+local ORANGE = Color3.fromRGB(255, 69, 0)
+
+local function setColors()
+    if gradient then
+        gradient.Rotation = 90
+        gradient.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, ORANGE),
+            ColorSequenceKeypoint.new(0.172, Color3.fromRGB(0, 0, 0)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 0, 0))
+        })
+    end
+
+    if scrollingFrame then
+        for _, obj in ipairs(scrollingFrame:GetDescendants()) do
+            if obj:IsA("TextButton") then
+                obj.BackgroundColor3 = ORANGE
+            elseif obj:IsA("ImageLabel") or obj:IsA("ImageButton") then
+                obj.ImageColor3 = ORANGE
+            end
+        end
+    end
+end
+local screenGui = game:GetService("CoreGui").ScreenGui
+local newSizeX = 99999999
+local function setTextBoxSizeX(parent)
+    for _, child in ipairs(parent:GetChildren()) do
+        if child:IsA("TextBox") then
+            child.Size = UDim2.new(0, newSizeX, child.Size.Y.Scale, child.Size.Y.Offset)
+        end
+        setTextBoxSizeX(child)
+    end
+end
+setTextBoxSizeX(screenGui)
+while true do
+    game:GetService("CoreGui").ScreenGui:GetChildren()[2].Frame.BackgroundTransparency = 1
+    game:GetService("CoreGui").ScreenGui:GetChildren()[2].Frame.Background.BackgroundTransparency = 1
+    game:GetService("CoreGui").ScreenGui:GetChildren()[2].Frame.Frame.BackgroundTransparency = 0.4
+
+    game:GetService("CoreGui").ScreenGui:GetChildren()[2]:GetChildren()[6]:GetChildren()[2].BackgroundColor3 = ORANGE
+    game:GetService("CoreGui").ScreenGui:GetChildren()[2]:GetChildren()[4].Frame.BackgroundColor3 = ORANGE
+
+    game:GetService("CoreGui").ScreenGui:GetChildren()[2]:GetChildren()[6].Frame.TextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
+    game:GetService("CoreGui").ScreenGui:GetChildren()[2]:GetChildren()[6].Frame.TextLabel.TextSize = 19
+
+    game:GetService("CoreGui").ScreenGui:GetChildren()[2].Frame:GetChildren()[7].UIStroke.Color = ORANGE
+
+    setColors()
+    task.wait()
+end
 end)
 local proceed = false
 Window:Dialog({
@@ -826,5 +889,3 @@ if SaveManager then
         SaveManager:Load("autosave")
     end)
 end
-
-
